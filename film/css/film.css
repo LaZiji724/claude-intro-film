@@ -1,0 +1,306 @@
+/* New York / SF Pro / SF Mono 都是可变字体，由本地服务器直接从系统目录提供 */
+@font-face { font-family: "New York"; src: url(/sysfont/NewYork.ttf) format("truetype"); font-weight: 400 1000; }
+@font-face { font-family: "New York"; src: url(/sysfont/NewYorkItalic.ttf) format("truetype"); font-weight: 400 1000; font-style: italic; }
+@font-face { font-family: "SF Pro"; src: url(/sysfont/SFNS.ttf) format("truetype"); font-weight: 1 1000; font-stretch: 30% 150%; }
+@font-face { font-family: "SF Mono"; src: url(/sysfont/SFNSMono.ttf) format("truetype"); font-weight: 300 900; }
+@font-face { font-family: "SF Mono"; src: url(/sysfont/SFNSMonoItalic.ttf) format("truetype"); font-weight: 300 900; font-style: italic; }
+
+:root {
+  --ink: #141413;
+  --ink0: #0E0D0C;
+  --ivory: #F4F1EA;
+  --paper: #EBE6DC;
+  --clay: #D97757;
+  --clay-l: #F0B49B;
+  --clay-d: #B8553A;
+  --mute-d: rgba(244, 241, 234, .56);
+  --mute-l: rgba(20, 20, 19, .56);
+  --hair-d: rgba(244, 241, 234, .14);
+  --hair-l: rgba(20, 20, 19, .14);
+  --serif: "New York", "Songti SC", serif;
+  --sans: "SF Pro", "PingFang SC", sans-serif;
+  --mono: "SF Mono", "PingFang SC", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+body { -webkit-font-smoothing: antialiased; font-synthesis: none; text-rendering: geometricPrecision; }
+
+#stage {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  overflow: hidden; transform-origin: 0 0; background: var(--ink0);
+  font-family: var(--sans); font-kerning: normal;
+}
+#bg, #fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+
+.scene { position: absolute; inset: 0; display: none; }
+.pan { position: absolute; inset: 0; }
+.dark { color: var(--ivory); }
+.light { color: var(--ink); }
+.mono { font-family: var(--mono); }
+.line { display: block; overflow: hidden; padding: .12em 0 .18em; margin: -.12em 0 -.18em; }
+.ch { display: inline-block; white-space: pre; }
+.ch.pp { margin-right: -.42em; } /* 句中的全角标点收紧一半 */
+
+/* —— 00 · Hello, World —— */
+#s1 .hello {
+  position: absolute; top: 508px; left: 0; white-space: pre;
+  font: 400 64px/64px var(--mono); letter-spacing: -.01em; color: var(--ivory);
+}
+#s1 .caret {
+  display: inline-block; width: 36px; height: 70px; margin-left: 6px;
+  background: var(--clay); vertical-align: -14px;
+}
+
+/* —— 01 · 我是谁 —— */
+#s2 .s2-title {
+  position: absolute; left: 156px; top: 300px; white-space: nowrap;
+  font: 300 136px/1.08 var(--serif); letter-spacing: -.015em;
+}
+#s2 .s2-title i { font-family: "New York", serif; font-style: italic; font-weight: 420; color: var(--clay); letter-spacing: -.02em; padding-right: .04em; }
+#s2 .s2-sub { position: absolute; left: 162px; top: 482px; font: 300 40px/1.3 var(--sans); color: var(--mute-l); letter-spacing: .02em; }
+#s2 .s2-en { position: absolute; left: 164px; top: 552px; font-size: 14px; letter-spacing: .34em; color: var(--mute-l); white-space: pre; }
+#s2 .s2-rule { position: absolute; left: 160px; top: 640px; width: 1600px; height: 1px; background: rgba(20, 20, 19, .18); transform-origin: 0 0; }
+#s2 .traits { position: absolute; left: 160px; top: 640px; width: 1600px; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; }
+#s2 .traits li { position: relative; padding: 38px 32px 0 32px; height: 300px; }
+#s2 .traits li:first-child { padding-left: 0; }
+#s2 .traits li + li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 100%;
+  background: rgba(20, 20, 19, .14); transform-origin: 0 0; transform: scaleY(var(--k, 0));
+}
+#s2 .traits .n { display: block; font-size: 14px; letter-spacing: .24em; color: var(--clay); margin-bottom: 20px; }
+#s2 .traits .cn { display: block; font: 400 92px/1.08 var(--serif); letter-spacing: .04em; }
+#s2 .traits .en { display: block; margin-top: 12px; font: italic 400 31px/1.2 "New York", serif; }
+#s2 .traits .d { display: block; margin-top: 16px; font: 300 21px/1.4 var(--sans); color: var(--mute-l); letter-spacing: .02em; }
+
+/* —— 02 · 思考 —— */
+#s3 .s3-title { position: absolute; left: 156px; top: 236px; font: 300 132px/1.08 var(--serif); letter-spacing: -.015em; white-space: nowrap; }
+#s3 .s3-sub { position: absolute; left: 162px; top: 412px; font: 300 40px/1.5 var(--sans); color: var(--mute-l); letter-spacing: .02em; }
+#s3 .s3-stream {
+  position: absolute; left: 162px; top: 610px; width: 660px; height: 330px; overflow: hidden;
+  font-size: 18px; line-height: 33px; color: rgba(20, 20, 19, .56); white-space: pre;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
+}
+#s3 .s3-stream .cur { color: var(--ink); }
+#s3 .s3-stream .ok { color: var(--clay); }
+#s3 .chain { position: absolute; left: 960px; top: 140px; width: 800px; height: 860px; }
+#s3 .q {
+  position: absolute; left: 0; top: 0; width: 800px; height: 100px; border-radius: 50px;
+  display: flex; align-items: center; gap: 24px; padding: 0 34px 0 28px;
+  background: #FFFDF8; box-shadow: 0 1px 0 rgba(20, 20, 19, .05), 0 24px 60px -28px rgba(90, 60, 30, .35);
+}
+#s3 .q-tag { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--ivory); display: grid; place-items: center; font-size: 18px; }
+#s3 .q-text { font: 400 42px/1 var(--serif); letter-spacing: .02em; white-space: pre; }
+#s3 .q .caret { width: 3px; height: 46px; background: var(--clay); margin-left: -18px; }
+#s3 .spine { position: absolute; left: 30px; top: 100px; overflow: visible; }
+#s3 .spine line { stroke: rgba(20, 20, 19, .28); stroke-width: 1.5; stroke-dasharray: 700; }
+#s3 .step { position: absolute; left: 0; width: 800px; padding-left: 112px; }
+#s3 .step .dot {
+  position: absolute; left: 31px; top: 20px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ivory); border: 1.5px solid var(--ink);
+}
+#s3 .step .n { position: absolute; left: 68px; top: 24px; font-size: 13px; letter-spacing: .12em; color: var(--mute-l); }
+#s3 .step .st { font: 400 46px/1.3 var(--serif); letter-spacing: .02em; white-space: nowrap; }
+#s3 .step .sd { position: relative; margin-top: 12px; font-size: 15px; letter-spacing: .14em; color: var(--mute-l); }
+#s3 .spectrum {
+  width: 400px; height: 10px; border-radius: 5px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #7B5BD6, #3D7BE0 22%, #3FB27F 42%, #E8C547 60%, #EE8A3C 80%, #D9473B);
+}
+#s3 .lbl { position: absolute; top: 20px; left: 0; font-size: 12px; letter-spacing: .1em; }
+#s3 .lbl.r { left: 340px; }
+#s3 .formula { display: inline-block; vertical-align: top; margin-top: 4px; font: 400 40px/1 "New York", serif; letter-spacing: .02em; color: var(--ink); }
+#s3 .formula sup { font-size: .55em; vertical-align: .75em; line-height: 0; }
+#s3 .curve { position: absolute; left: 230px; top: -10px; overflow: visible; }
+#s3 .curve .area { fill: url(#spec); opacity: .22; }
+#s3 .curve .ln { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+#s3 .answer .st, #s3 .answer .sd { position: relative; z-index: 1; }
+#s3 .answer .card {
+  position: absolute; left: 62px; top: -18px; width: 738px; height: 172px; border-radius: 22px;
+  background: var(--clay); box-shadow: 0 30px 60px -30px rgba(184, 85, 58, .6);
+}
+#s3 .answer.lit .st { color: var(--ivory); }
+#s3 .answer .n { z-index: 1; left: 80px; }
+#s3 .answer.lit .n { color: rgba(255, 250, 244, .72); }
+#s3 .answer .sd { width: 600px; font: 300 19px/1.55 var(--sans); letter-spacing: .02em; }
+#s3 .answer.lit .sd { color: rgba(255, 250, 244, .86); }
+
+/* —— 03 · 代码 —— */
+#s4 .s4-head { position: absolute; left: 156px; top: 112px; }
+#s4 .s4-title { font: 300 100px/1.08 var(--serif); letter-spacing: -.015em; white-space: nowrap; }
+#s4 .s4-sub { margin-top: 22px; font: 300 32px/1.4 var(--sans); color: var(--mute-d); letter-spacing: .02em; }
+.win {
+  position: absolute; border-radius: 18px; overflow: hidden;
+  background: rgba(30, 29, 27, .66); border: 1px solid rgba(244, 241, 234, .11);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .05);
+  backdrop-filter: blur(26px) saturate(1.25);
+}
+.win .bar { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid rgba(244, 241, 234, .07); }
+.win .bar i { width: 12px; height: 12px; border-radius: 50%; background: rgba(244, 241, 234, .15); }
+.win .bar .tab { margin-left: 14px; font-size: 14px; color: var(--mute-d); letter-spacing: .04em; }
+.win .bar .live { margin-left: auto; font-size: 12px; letter-spacing: .16em; color: var(--clay); }
+#s4 .editor { left: 160px; top: 336px; width: 900px; height: 640px; }
+#s4 .code { display: flex; padding: 22px 0; font-size: 19px; line-height: 31px; }
+#s4 .gutter { flex: none; width: 66px; padding-right: 22px; text-align: right; color: rgba(244, 241, 234, .2); white-space: pre; }
+#s4 .src { flex: 1; color: #E9E3D7; font: inherit; white-space: pre; }
+#s4 .src .k { color: #E58A68; }
+#s4 .src .f { color: #F2C38B; }
+#s4 .src .s { color: #AFC9A5; }
+#s4 .src .n { color: #F0B49B; }
+#s4 .src .c { color: #7E776C; font-style: italic; }
+#s4 .src .p { color: #A49E92; }
+#s4 .src .cur { display: inline-block; width: 11px; height: 24px; vertical-align: -5px; background: var(--clay); }
+#s4 .preview { left: 1110px; top: 112px; width: 650px; height: 472px; }
+#s4 .pv { display: block; width: 650px; height: 426px; }
+#s4 .term { left: 1110px; top: 614px; width: 650px; height: 362px; }
+#s4 .tout { padding: 18px 24px; font-size: 17px; line-height: 31px; color: #E9E3D7; white-space: pre; }
+#s4 .tout .dim { color: rgba(244, 241, 234, .42); }
+#s4 .tout .acc { color: var(--clay); }
+#s4 .tout .okc { color: #9FD08F; }
+#s4 .code { position: relative; }
+#s4 .curline { position: absolute; left: 0; right: 0; top: 22px; height: 31px; background: rgba(217, 119, 87, .075); border-left: 2px solid rgba(217, 119, 87, .7); }
+#s4 .gutter, #s4 .src { position: relative; }
+#s4 .tout .t-h { color: #E9E3D7; }
+#s4 .tout .t-sep { height: 1px; margin: 8px 0 12px; background: rgba(244, 241, 234, .1); }
+#s4 .tout .t-cmd { margin-bottom: 10px; }
+#s4 .tout .t-ln { display: flex; gap: 14px; }
+#s4 .tout .t-mt { margin-left: auto; }
+#s4 .tout .t-done { margin-top: 6px; }
+#s4 .tout .cur { display: inline-block; width: 10px; height: 21px; vertical-align: -4px; margin-left: 2px; background: var(--clay); }
+#s4 .meta { position: absolute; inset: 0; }
+#s4 .wallbox { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+#s4 .srcwall {
+  position: absolute; left: 140px; top: 0; width: 1640px; height: 6200px;
+  column-count: 3; column-gap: 70px; column-fill: auto;
+  font-size: 12.5px; line-height: 20px; color: rgba(244, 241, 234, .1); white-space: pre-wrap;
+}
+#s4 .m1 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 300 54px/1.3 var(--serif); color: rgba(244, 241, 234, .66); letter-spacing: .02em; }
+#s4 .m2 { position: absolute; left: 0; right: 0; top: 398px; text-align: center; font: 400 96px/1.2 var(--serif); letter-spacing: 0; white-space: nowrap; }
+#s4 .m2 em { font-style: normal; color: var(--clay); }
+#s4 .stats { position: absolute; left: 330px; width: 1260px; top: 650px; display: grid; grid-template-columns: repeat(3, 1fr); }
+#s4 .stats > div { position: relative; padding: 4px 0 0 34px; }
+#s4 .stats > div::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 120px; background: rgba(244, 241, 234, .2); }
+#s4 .stats b { display: block; font-size: 68px; line-height: 1; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#s4 .stats span { display: block; margin-top: 16px; font-size: 19px; color: var(--mute-d); letter-spacing: .04em; }
+
+/* —— 04 · 能力 —— */
+#s5 .marquee { position: absolute; left: -240px; top: 70px; width: 2400px; transform: rotate(-4deg); transform-origin: 50% 50%; }
+#s5 .row { white-space: nowrap; font: 400 112px/1.2 var(--serif); letter-spacing: -.01em; will-change: transform; }
+#s5 .row .w { display: inline-block; padding: 0 .16em; }
+#s5 .row .o { color: transparent; -webkit-text-stroke: 1.3px rgba(20, 20, 19, .34); }
+#s5 .row .hl { color: var(--clay); }
+#s5 .row .sp { display: inline-block; width: .3em; height: .3em; margin: 0 .2em; vertical-align: .1em; }
+#s5 .row [lang="ja"] { font-family: "New York", "Hiragino Mincho ProN", serif; }
+#s5 .row [lang="ko"] { font-family: "New York", "AppleMyungjo", serif; }
+#s5 .s5-head { position: absolute; left: 0; top: 760px; width: 1920px; height: 320px; padding: 66px 160px 0; background: linear-gradient(to bottom, rgba(244, 241, 234, 0), rgba(244, 241, 234, .96) 34%); }
+#s5 .s5-title { font: 400 76px/1.15 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
+#s5 .s5-sub { margin-top: 12px; font: 300 30px/1.4 var(--sans); color: var(--mute-l); letter-spacing: .02em; }
+#s5 .bento { position: absolute; inset: 0; }
+#s5 .b-title { position: absolute; left: 156px; top: 128px; font: 400 76px/1.15 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
+.tile {
+  position: absolute; border-radius: 26px; overflow: hidden; padding: 26px 28px;
+  background: #FBF9F4; border: 1px solid rgba(20, 20, 19, .07);
+  box-shadow: 0 1px 0 rgba(20, 20, 19, .04), 0 30px 60px -36px rgba(90, 60, 30, .3);
+}
+.tile.dark { background: #1A1917; color: var(--ivory); border-color: rgba(244, 241, 234, .06); }
+.tile.clay { background: var(--clay); color: #FFF8F2; border-color: transparent; }
+.tile .th { display: flex; align-items: baseline; gap: 12px; }
+.tile .th .tn { font-size: 12px; letter-spacing: .2em; opacity: .5; margin-right: 4px; }
+.tile .th b { font: 500 26px/1 var(--sans); letter-spacing: .04em; }
+.tile .th i { font: italic 400 22px/1 "New York", serif; opacity: .55; }
+.t-write { left: 160px; top: 300px; width: 790px; height: 330px; }
+.t-data { left: 970px; top: 300px; width: 385px; height: 330px; }
+.t-vision { left: 1375px; top: 300px; width: 385px; height: 680px; }
+.t-lang { left: 160px; top: 650px; width: 385px; height: 330px; }
+.t-math { left: 565px; top: 650px; width: 385px; height: 330px; }
+.t-agent { left: 970px; top: 650px; width: 385px; height: 330px; }
+.t-write .prompt { margin-top: 30px; font-size: 16px; color: var(--mute-l); letter-spacing: .02em; }
+.t-write .poem { margin-top: 22px; font: 400 40px/1.5 var(--serif); letter-spacing: .06em; }
+.t-write .poem p { white-space: pre; }
+.t-write .poem .cur { display: inline-block; width: 3px; height: 40px; vertical-align: -6px; background: var(--clay); margin-left: 4px; }
+.t-data .kpi { margin-top: 30px; }
+.t-data .kpi b { display: block; font-size: 50px; font-weight: 300; letter-spacing: -.03em; color: var(--clay-l); font-variant-numeric: tabular-nums; }
+.t-data .kpi span { display: block; margin-top: 6px; font-size: 15px; color: var(--mute-d); letter-spacing: .06em; }
+.t-data .bars { position: absolute; left: 28px; right: 28px; bottom: 28px; height: 120px; display: flex; align-items: flex-end; gap: 9px; }
+.t-data .bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: rgba(244, 241, 234, .16); transform-origin: 50% 100%; }
+.t-data .bars i.top { background: var(--clay); }
+.t-vision .photo { position: relative; margin: 26px -28px 0; height: 470px; overflow: hidden; }
+.t-vision .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, #2B2F4E 0%, #8E5A6B 38%, #E7956B 62%, #F6C987 74%); }
+.t-vision .sun { position: absolute; left: 218px; top: 118px; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle, #FFF2D6 0 40%, #FFD9A0 70%, rgba(255, 210, 150, 0) 72%); box-shadow: 0 0 80px 30px rgba(255, 196, 130, .45); }
+.t-vision .mtn { position: absolute; left: 0; right: 0; bottom: 140px; height: 210px; }
+.t-vision .m1 { background: #5A3E52; clip-path: polygon(0 62%, 18% 30%, 30% 48%, 46% 12%, 62% 46%, 76% 28%, 100% 58%, 100% 100%, 0 100%); }
+.t-vision .m2 { background: #2E2436; clip-path: polygon(0 78%, 14% 56%, 34% 74%, 52% 44%, 70% 70%, 88% 52%, 100% 66%, 100% 100%, 0 100%); }
+.t-vision .lake { position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, #E39A73, #7C5A72 40%, #2B2843); }
+.t-vision .scan { position: absolute; left: 0; right: 0; height: 2px; background: #fff; box-shadow: 0 0 18px 4px rgba(255, 255, 255, .55); }
+.t-vision .box { position: absolute; border: 1.5px solid #fff; border-radius: 6px; }
+.t-vision .box span { position: absolute; left: -1.5px; top: -27px; padding: 4px 8px; border-radius: 5px 5px 5px 0; background: #fff; color: var(--ink); font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+.t-vision .bx1 { left: 204px; top: 104px; width: 114px; height: 114px; }
+.t-vision .bx2 { left: 22px; top: 150px; width: 340px; height: 168px; }
+.t-vision .bx3 { left: 30px; top: 345px; width: 324px; height: 108px; }
+.t-vision .caption { margin-top: 24px; font: 400 24px/1.5 var(--serif); letter-spacing: .02em; }
+.t-lang .morph { position: relative; height: 150px; margin-top: 34px; }
+.t-lang .morph span { position: absolute; left: 0; top: 0; font: 400 76px/1.6 var(--serif); white-space: nowrap; }
+.t-lang .morph [lang="ja"] { font-family: "New York", "Hiragino Mincho ProN", serif; font-size: 60px; }
+.t-lang .morph [lang="ko"] { font-family: "New York", "AppleMyungjo", serif; font-size: 64px; }
+.t-lang .codes { position: absolute; left: 28px; bottom: 26px; display: flex; gap: 14px; font-size: 13px; letter-spacing: .1em; }
+.t-lang .codes span { color: var(--mute-l); }
+.t-lang .codes span.on { color: var(--clay); }
+.t-math .unit { position: absolute; right: 22px; top: 62px; overflow: visible; }
+.t-math .ax { stroke: rgba(20, 20, 19, .2); stroke-width: 1; }
+.t-math .ring { fill: none; stroke: rgba(20, 20, 19, .35); stroke-width: 1.2; }
+.t-math .arc { fill: none; stroke: var(--clay); stroke-width: 3; stroke-linecap: round; }
+.t-math .vec { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.t-math .tip { fill: var(--clay); }
+.t-math .eq { position: absolute; left: 28px; bottom: 30px; font: 400 50px/1 "New York", serif; letter-spacing: .01em; white-space: nowrap; }
+.t-math .eq sup { font-size: .55em; vertical-align: .85em; line-height: 0; margin-left: 2px; }
+.t-agent .graph { position: absolute; left: 20px; bottom: 26px; overflow: visible; }
+.t-agent .graph .edge { stroke: rgba(255, 248, 242, .45); stroke-width: 1.5; fill: none; stroke-dasharray: 4 6; }
+.t-agent .graph .node { fill: rgba(255, 248, 242, .14); stroke: rgba(255, 248, 242, .6); stroke-width: 1.2; }
+.t-agent .graph .pulse { fill: #FFF8F2; }
+.t-agent .graph text { fill: #FFF8F2; font: 500 15px/1 var(--sans); letter-spacing: .06em; text-anchor: middle; }
+
+/* —— 05 · 相处 —— */
+#s6 .verses { position: absolute; left: 0; right: 0; top: 318px; text-align: center; font: 300 60px/1.9 var(--serif); letter-spacing: .03em; }
+#s6 .verses p { white-space: nowrap; }
+
+/* —— 06 · 你好 —— */
+#s7 .wordmark { position: absolute; left: 0; right: 0; top: 566px; text-align: center; font: 400 196px/1 "New York", serif; letter-spacing: -.02em; white-space: nowrap; }
+#s7 .tagline { position: absolute; left: 0; right: 0; top: 818px; text-align: center; font: 300 44px/1.3 var(--serif); color: rgba(244, 241, 234, .86); letter-spacing: .04em; }
+#s7 .credits { position: absolute; left: 0; right: 0; top: 952px; text-align: center; font-size: 13px; letter-spacing: .16em; color: rgba(244, 241, 234, .42); white-space: pre; }
+
+/* —— 取景框 HUD —— */
+#hud {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: difference;
+  color: rgba(255, 255, 255, .72); font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; white-space: pre;
+}
+#hud .cross { position: absolute; width: 15px; height: 15px; margin: -7px 0 0 -7px; }
+#hud .cross::before, #hud .cross::after { content: ""; position: absolute; background: currentColor; }
+#hud .cross::before { left: 7px; top: 0; width: 1px; height: 15px; }
+#hud .cross::after { left: 0; top: 7px; width: 15px; height: 1px; }
+#hud .c1 { left: 48px; top: 48px; } #hud .c2 { left: 1872px; top: 48px; }
+#hud .c3 { left: 48px; top: 1032px; } #hud .c4 { left: 1872px; top: 1032px; }
+#hud .h-tl { position: absolute; left: 80px; top: 41px; }
+#hud .h-tl b { font-weight: 600; letter-spacing: .26em; }
+#hud .h-tl .sep { margin: 0 12px; opacity: .5; }
+#hud .h-tr { position: absolute; right: 80px; top: 41px; text-align: right; }
+#hud .h-bl { position: absolute; left: 80px; top: 1025px; font-variant-numeric: tabular-nums; }
+#hud .h-rec { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 12px; vertical-align: 1px; }
+#hud .h-br { position: absolute; right: 80px; top: 1025px; text-align: right; }
+#hud .h-bar { position: absolute; left: 400px; width: 980px; top: 1032px; height: 1px; background: rgba(255, 255, 255, .28); }
+#hud .h-fill { position: absolute; left: 0; top: 0; width: 980px; height: 1px; background: rgba(255, 255, 255, .9); transform-origin: 0 0; }
+#hud .h-head { position: absolute; top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #fff; }
+#hud .h-bar .tick { position: absolute; top: -4px; width: 1px; height: 9px; background: rgba(255, 255, 255, .5); }
+
+#vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .5) 100%); }
+#grain { position: absolute; inset: 0; pointer-events: none; background-size: 256px 256px; mix-blend-mode: overlay; }
+#fade { position: absolute; inset: 0; pointer-events: none; background: #000; }
+
+#play {
+  position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center;
+  background: rgba(10, 9, 8, .55); backdrop-filter: blur(6px); color: #F4F1EA; font: 14px/1.4 var(--sans); z-index: 10;
+}
+#play button {
+  font: 500 18px/1 var(--sans); letter-spacing: .04em; padding: 16px 28px; border-radius: 999px; border: 0;
+  background: var(--clay); color: #fff; cursor: pointer;
+}
+#play p { opacity: .6; }
+.capture #play { display: none; }

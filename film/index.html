@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude · 自我介绍</title>
+<link rel="stylesheet" href="css/film.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+
+  <!-- 00 · Hello, World -->
+  <section class="scene dark" id="s1">
+    <div class="hello"><span class="typed"></span><span class="caret"></span></div>
+  </section>
+
+  <!-- 01 · 我是谁 -->
+  <section class="scene light" id="s2">
+    <div class="pan">
+      <h1 class="s2-title"><span class="line">你好，我是 <i>Claude</i>。</span></h1>
+      <p class="s2-sub"><span class="line">由 Anthropic 打造的 AI 助手。</span></p>
+      <p class="s2-en mono">AN AI ASSISTANT, MADE BY ANTHROPIC</p>
+      <div class="s2-rule"></div>
+      <ol class="traits">
+        <li><span class="n mono">01</span><span class="cn"><span class="line">好奇</span></span><span class="en">Curious</span><span class="d">喜欢追问“为什么”</span></li>
+        <li><span class="n mono">02</span><span class="cn"><span class="line">坦诚</span></span><span class="en">Honest</span><span class="d">知道就说，不知道也说</span></li>
+        <li><span class="n mono">03</span><span class="cn"><span class="line">细致</span></span><span class="en">Thoughtful</span><span class="d">把每个细节放在心上</span></li>
+        <li><span class="n mono">04</span><span class="cn"><span class="line">温和</span></span><span class="en">Kind</span><span class="d">认真对待每一个人</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 · 思考 -->
+  <section class="scene light" id="s3">
+    <div class="pan">
+      <h2 class="s3-title"><span class="line">我会思考。</span></h2>
+      <p class="s3-sub"><span class="line">把复杂的问题，</span><span class="line">拆成清晰的步骤。</span></p>
+      <div class="s3-stream mono"><div class="stream-inner"></div></div>
+      <div class="chain">
+        <div class="q"><span class="q-tag mono">Q</span><span class="q-text"></span><span class="caret"></span></div>
+        <svg class="spine" width="24" height="700" viewBox="0 0 24 700"><line x1="12" y1="0" x2="12" y2="700"/></svg>
+        <div class="step"><span class="dot"></span><span class="n mono">01</span>
+          <div class="st">阳光里藏着所有颜色</div>
+          <div class="sd"><div class="spectrum"></div><span class="mono lbl">380 nm</span><span class="mono lbl r">700 nm</span></div>
+        </div>
+        <div class="step"><span class="dot"></span><span class="n mono">02</span>
+          <div class="st">空气分子会散射阳光</div>
+          <div class="sd mono">瑞利散射 · RAYLEIGH SCATTERING</div>
+        </div>
+        <div class="step"><span class="dot"></span><span class="n mono">03</span>
+          <div class="st">波长越短，散射越强</div>
+          <div class="sd"><span class="formula"><i>I</i> ∝ 1 / <i>λ</i><sup>4</sup></span>
+            <svg class="curve" width="300" height="74" viewBox="0 0 300 74">
+              <defs><linearGradient id="spec" x1="0" x2="1">
+                <stop offset="0" stop-color="#7B5BD6"/><stop offset=".22" stop-color="#3D7BE0"/><stop offset=".42" stop-color="#3FB27F"/>
+                <stop offset=".6" stop-color="#E8C547"/><stop offset=".8" stop-color="#EE8A3C"/><stop offset="1" stop-color="#D9473B"/>
+              </linearGradient></defs>
+              <path class="area" d=""/><path class="ln" d=""/>
+            </svg>
+          </div>
+        </div>
+        <div class="step answer"><span class="dot"></span><span class="n mono">04</span>
+          <div class="st">所以，天空是蓝色的。</div>
+          <div class="sd">紫光其实散射得更多，但阳光里紫光本就少，人眼也对蓝光更敏感。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · 代码 -->
+  <section class="scene dark" id="s4">
+    <div class="s4-head">
+      <h2 class="s4-title"><span class="line">我会写代码。</span></h2>
+      <p class="s4-sub"><span class="line">从一个函数，到一个完整的应用。</span></p>
+    </div>
+    <div class="win editor">
+      <div class="bar"><i></i><i></i><i></i><span class="tab mono">spark.js</span></div>
+      <div class="code mono"><div class="gutter"></div><pre class="src"></pre></div>
+    </div>
+    <div class="win preview">
+      <div class="bar"><i></i><i></i><i></i><span class="tab mono">localhost:5173</span><span class="live mono">● LIVE</span></div>
+      <canvas class="pv" width="1300" height="900"></canvas>
+    </div>
+    <div class="win term">
+      <div class="bar"><i></i><i></i><i></i><span class="tab mono">claude — ~/spark</span></div>
+      <div class="tout mono"></div>
+    </div>
+    <div class="meta">
+      <pre class="srcwall mono"></pre>
+      <p class="m1"><span class="line">其实，你正在看的这支短片——</span></p>
+      <p class="m2"><span class="line">每一帧，都是我用<em>代码</em>写出来的。</span></p>
+      <div class="stats">
+        <div><b class="mono" data-to="3600">0</b><span>帧画面，逐帧渲染</span></div>
+        <div><b class="mono" data-to="0">0</b><span>张图片或视频素材</span></div>
+        <div><b class="mono" data-to="100" data-suffix="%">0</b><span>HTML · CSS · JS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · 能力 -->
+  <section class="scene light" id="s5">
+    <div class="marquee"></div>
+    <div class="s5-head">
+      <h2 class="s5-title"><span class="line">我能说很多种语言。</span></h2>
+      <p class="s5-sub"><span class="line">跨过语言，听懂你真正想表达的。</span></p>
+    </div>
+    <div class="bento">
+      <h2 class="b-title"><span class="line">也能帮你做很多事。</span></h2>
+      <div class="tile t-write">
+        <div class="th"><span class="tn mono">A</span><b>写作</b><i>Writing</i></div>
+        <div class="prompt mono">› 写一首关于好奇心的短诗</div>
+        <div class="poem"><p>一扇门半掩着，</p><p>光从缝隙里漏出来——</p><p>我们推开它。</p></div>
+      </div>
+      <div class="tile t-data dark">
+        <div class="th"><span class="tn mono">B</span><b>数据分析</b><i>Analysis</i></div>
+        <div class="kpi"><b class="mono">+38.2%</b><span>环比增长</span></div>
+        <div class="bars"></div>
+      </div>
+      <div class="tile t-vision">
+        <div class="th"><span class="tn mono">C</span><b>看懂图片</b><i>Vision</i></div>
+        <div class="photo">
+          <div class="sky"></div><div class="sun"></div>
+          <div class="mtn m1"></div><div class="mtn m2"></div><div class="lake"></div>
+          <div class="scan"></div>
+          <div class="box bx1"><span class="mono">太阳 0.98</span></div>
+          <div class="box bx2"><span class="mono">山脉 0.96</span></div>
+          <div class="box bx3"><span class="mono">湖面 0.94</span></div>
+        </div>
+        <p class="caption">“日落时分，群山环抱着一片安静的湖。”</p>
+      </div>
+      <div class="tile t-lang">
+        <div class="th"><span class="tn mono">D</span><b>翻译</b><i>Translation</i></div>
+        <div class="morph"><span lang="zh">你好</span><span lang="en">Hello</span><span lang="fr">Bonjour</span><span lang="ja">こんにちは</span><span lang="es">Hola</span><span lang="ko">안녕하세요</span></div>
+        <div class="codes mono"><span>ZH</span><span>EN</span><span>FR</span><span>JA</span><span>ES</span><span>KO</span></div>
+      </div>
+      <div class="tile t-math">
+        <div class="th"><span class="tn mono">E</span><b>数学</b><i>Math</i></div>
+        <svg class="unit" width="200" height="200" viewBox="-100 -100 200 200">
+          <line class="ax" x1="-92" y1="0" x2="92" y2="0"/><line class="ax" x1="0" y1="-92" x2="0" y2="92"/>
+          <circle class="ring" r="70"/><path class="arc" d=""/><line class="vec" x1="0" y1="0" x2="70" y2="0"/><circle class="tip" r="5" cx="70" cy="0"/>
+        </svg>
+        <div class="eq"><i>e</i><sup><i>iπ</i></sup> + 1 = 0</div>
+      </div>
+      <div class="tile t-agent clay">
+        <div class="th"><span class="tn mono">F</span><b>使用工具</b><i>Agents</i></div>
+        <svg class="graph" width="345" height="230" viewBox="0 0 345 230"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · 相处 -->
+  <section class="scene dark" id="s6">
+    <div class="verses">
+      <p><span class="line">我会认真听你说完。</span></p>
+      <p><span class="line">不确定的时候，我会坦白告诉你。</span></p>
+      <p><span class="line">我不想替代你的思考，</span></p>
+      <p><span class="line">只想陪它走得更远。</span></p>
+    </div>
+  </section>
+
+  <!-- 06 · 你好 -->
+  <section class="scene dark" id="s7">
+    <h1 class="wordmark">Claude</h1>
+    <p class="tagline"><span class="line">有什么想法？我们一起把它做出来。</span></p>
+    <p class="credits mono">本片由 Claude 编写 · HTML / CSS / JavaScript 逐帧渲染 · 配乐由 Web Audio API 合成</p>
+  </section>
+
+  <canvas id="fx"></canvas>
+
+  <div id="hud" class="mono">
+    <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+    <div class="h-tl"><b>CLAUDE</b><span class="sep">/</span><span class="h-title"></span></div>
+    <div class="h-tr"><span class="h-scene"></span></div>
+    <div class="h-bl"><span class="h-rec"></span><span class="h-tc"></span></div>
+    <div class="h-br"><span class="h-spec"></span></div>
+    <div class="h-bar"><div class="h-fill"></div><div class="h-head"></div></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="fade"></div>
+</div>
+
+<div id="play"><button type="button">▶︎ 播放（含配乐）</button><p>空格 暂停 · ← → 快退快进</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
